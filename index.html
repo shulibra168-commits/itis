@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It-for-to バトル ⭐ Grammar Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e1a;
+  --surface:#1a1830;
+  --surface2:#231f3a;
+  --accent:#00c9a7;
+  --accent2:#fc5c7d;
+  --accent3:#7c5cfc;
+  --green:#2ed573;
+  --red:#ff4757;
+  --text:#f0eeff;
+  --muted:#8b7eb8;
+  --border:rgba(0,201,167,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'Nunito','Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100dvh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:16px;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.6), transparent),
+    radial-gradient(2px 2px at 15% 85%, rgba(255,255,255,.5), transparent),
+    radial-gradient(900px 600px at 80% -10%, rgba(124,92,252,.22), transparent),
+    radial-gradient(800px 500px at 0% 100%, rgba(0,201,167,.15), transparent),
+    radial-gradient(700px 500px at 50% 50%, rgba(252,92,125,.08), transparent);
+}
+#app{position:relative;z-index:1;width:100%;max-width:560px;}
+.screen{display:none;animation:fade .4s ease;}
+.screen.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.hidden{display:none !important;}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+
+/* ===== Title ===== */
+.title-badge{
+  display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.14em;
+  color:var(--accent);background:rgba(0,201,167,.1);
+  border:1px solid var(--border);padding:5px 12px;border-radius:999px;text-transform:uppercase;
+}
+h1{font-size:1.9rem;font-weight:900;line-height:1.2;margin:12px 0 4px;}
+h1 .accent{color:var(--accent);}
+.subtitle{color:var(--muted);font-weight:600;margin-bottom:18px;font-size:.95rem;}
+.formula{
+  background:linear-gradient(135deg, rgba(124,92,252,.18), rgba(0,201,167,.12));
+  border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;
+}
+.formula .label{font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--accent3);text-transform:uppercase;}
+.formula .pattern{font-family:'Nunito';font-size:1.18rem;font-weight:800;margin:8px 0;letter-spacing:.01em;}
+.formula .pattern b{color:var(--accent2);}
+.formula .desc{font-size:.9rem;color:var(--text);line-height:1.7;}
+.formula .ex{font-size:.86rem;color:var(--muted);margin-top:8px;border-top:1px dashed var(--border);padding-top:8px;line-height:1.7;}
+.formula .ex b{color:var(--accent);}
+
+.section-label{font-size:.8rem;font-weight:800;color:var(--muted);margin:18px 0 8px;letter-spacing:.05em;}
+.levels{display:flex;flex-direction:column;gap:10px;}
+.level-btn{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+  background:var(--surface2);border:2px solid transparent;border-radius:14px;padding:12px 14px;color:var(--text);
+  transition:.18s;font-family:inherit;
+}
+.level-btn:hover{border-color:var(--border);transform:translateX(3px);}
+.level-btn.selected{border-color:var(--accent);background:rgba(0,201,167,.12);box-shadow:0 0 0 3px rgba(0,201,167,.12);}
+.level-btn .emoji{font-size:1.7rem;}
+.level-btn .info{flex:1;}
+.level-btn .info .name{font-weight:800;font-size:1rem;}
+.level-btn .info .meta{font-size:.78rem;color:var(--muted);}
+.level-btn .best{font-size:.72rem;font-weight:800;color:var(--accent);text-align:right;white-space:nowrap;}
+
+.lives-select{display:flex;gap:10px;}
+.life-btn{
+  flex:1;cursor:pointer;background:var(--surface2);border:2px solid transparent;border-radius:14px;
+  padding:12px 6px;text-align:center;color:var(--text);transition:.18s;font-family:inherit;
+}
+.life-btn:hover{border-color:var(--border);}
+.life-btn.selected{border-color:var(--accent2);background:rgba(252,92,125,.12);}
+.life-btn .hearts{font-size:1.1rem;letter-spacing:2px;}
+.life-btn .lvl{font-size:.74rem;color:var(--muted);font-weight:700;margin-top:3px;}
+
+.start-btn{
+  width:100%;margin-top:20px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1.1rem;
+  color:#06241f;background:linear-gradient(135deg,var(--accent),#39e6c5);border:none;border-radius:14px;padding:15px;
+  box-shadow:0 10px 26px rgba(0,201,167,.35);transition:.18s;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,201,167,.45);}
+.start-btn:active{transform:translateY(0);}
+
+/* ===== HUD ===== */
+.hud{display:flex;gap:8px;margin-bottom:12px;}
+.hud .stat{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 6px;text-align:center;}
+.hud .stat .v{font-weight:900;font-size:1.05rem;color:var(--accent);}
+.hud .stat .l{font-size:.66rem;color:var(--muted);font-weight:700;letter-spacing:.04em;}
+
+/* ===== Battle ===== */
+.battle{
+  background:linear-gradient(180deg, rgba(124,92,252,.16), rgba(26,24,48,.4));
+  border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden;
+}
+.enemy-row{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:10px;}
+.enemy-info{flex:1;}
+.mon-name{font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:6px;}
+.hpbar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px;}
+.hpbar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#a8ff78);transition:width .5s cubic-bezier(.4,0,.2,1);}
+.hp-text{font-size:.68rem;color:var(--muted);font-weight:700;margin-top:3px;}
+.mon{font-size:3rem;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));}
+.enemy-mon{transform:scaleX(-1);}
+.player-row{display:flex;align-items:center;gap:12px;}
+.player-row .mon{font-size:2.6rem;}
+.player-info{flex:1;}
+.lives-disp{font-size:1.05rem;letter-spacing:2px;margin-top:3px;}
+.lives-disp .lost{filter:grayscale(1);opacity:.35;}
+
+.battle.hit-enemy{animation:flashGreen .5s;}
+.battle.hit-player{animation:flashRed .5s;}
+@keyframes flashGreen{0%,100%{box-shadow:none;}40%{box-shadow:inset 0 0 0 999px rgba(46,213,115,.18);}}
+@keyframes flashRed{0%,100%{box-shadow:none;}20%,60%{box-shadow:inset 0 0 0 999px rgba(255,71,87,.2);}}
+.shake{animation:shake .45s;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+.pop{animation:pop .45s;}
+@keyframes pop{0%{transform:scale(1);}30%{transform:scale(1.18);}100%{transform:scale(1);}}
+
+/* ===== Question ===== */
+.q-type{display:inline-block;font-size:.72rem;font-weight:800;color:var(--accent3);background:rgba(124,92,252,.14);border:1px solid rgba(124,92,252,.3);padding:4px 11px;border-radius:999px;margin-bottom:10px;}
+.q-text{font-size:1.18rem;font-weight:700;line-height:1.6;margin-bottom:8px;white-space:pre-line;}
+.q-text .blank{color:var(--accent);font-weight:900;}
+.hint{font-size:.84rem;color:var(--muted);background:var(--surface2);border-radius:10px;padding:8px 12px;margin-bottom:14px;line-height:1.5;}
+
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;text-align:left;font-family:inherit;
+  background:var(--surface2);border:2px solid var(--border);border-radius:13px;padding:13px 14px;color:var(--text);
+  font-size:1.02rem;font-weight:700;transition:.15s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px);}
+.opt:disabled{cursor:default;}
+.opt .key{width:26px;height:26px;flex:none;border-radius:8px;background:rgba(0,201,167,.15);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;}
+.opt.correct{border-color:var(--green);background:rgba(46,213,115,.16);}
+.opt.correct .key{background:var(--green);color:#06241f;}
+.opt.wrong{border-color:var(--red);background:rgba(255,71,87,.14);}
+.opt.wrong .key{background:var(--red);color:#fff;}
+.opt.dim{opacity:.5;}
+
+.feedback{margin-top:14px;border-radius:14px;padding:14px;display:none;animation:fade .3s;line-height:1.65;}
+.feedback.show{display:block;}
+.feedback.ok{background:rgba(46,213,115,.12);border:1px solid rgba(46,213,115,.4);}
+.feedback.ng{background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.4);}
+.feedback .verdict{font-weight:900;font-size:1.05rem;margin-bottom:6px;}
+.feedback.ok .verdict{color:var(--green);}
+.feedback.ng .verdict{color:var(--red);}
+.feedback .exp{font-size:.92rem;color:var(--text);}
+.feedback .full{font-size:.86rem;color:var(--muted);margin-top:8px;border-top:1px dashed var(--border);padding-top:8px;white-space:pre-line;}
+.feedback .full b{color:var(--accent);}
+
+.next-btn{
+  width:100%;margin-top:14px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1.05rem;color:#fff;
+  background:linear-gradient(135deg,var(--accent3),#9d7cff);border:none;border-radius:13px;padding:14px;
+  box-shadow:0 10px 24px rgba(124,92,252,.35);transition:.18s;
+}
+.next-btn:hover{transform:translateY(-2px);}
+
+/* ===== Game Over / Result ===== */
+.center{text-align:center;}
+.big-emoji{font-size:4rem;margin:6px 0 4px;}
+.go-title{font-size:1.7rem;font-weight:900;color:var(--red);margin-bottom:4px;}
+.res-title{font-size:1.6rem;font-weight:900;margin-bottom:2px;}
+.grade{font-size:5rem;font-weight:900;line-height:1;margin:8px 0;}
+.grade.S{color:#ffd700;text-shadow:0 0 24px rgba(255,215,0,.5);}
+.grade.A{color:var(--accent);}
+.grade.B{color:var(--accent3);}
+.grade.C{color:var(--muted);}
+.res-stats{display:flex;gap:10px;margin:16px 0;}
+.res-stats .box{flex:1;background:var(--surface2);border-radius:13px;padding:12px 6px;}
+.res-stats .box .v{font-weight:900;font-size:1.3rem;color:var(--accent);}
+.res-stats .box .l{font-size:.72rem;color:var(--muted);font-weight:700;}
+.newbest{display:inline-block;font-size:.78rem;font-weight:900;color:#ffd700;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.4);padding:4px 12px;border-radius:999px;margin-bottom:8px;}
+
+.review{margin-top:10px;text-align:left;}
+.review h3{font-size:.85rem;color:var(--muted);margin-bottom:8px;font-weight:800;letter-spacing:.04em;}
+.rev-item{display:flex;gap:10px;background:var(--surface2);border-radius:11px;padding:10px 12px;margin-bottom:7px;font-size:.86rem;line-height:1.45;}
+.rev-item .mark{font-weight:900;flex:none;}
+.rev-item.ok .mark{color:var(--green);}
+.rev-item.ng .mark{color:var(--red);}
+.rev-item .rq{white-space:pre-line;}
+.rev-item .ra{color:var(--accent);font-weight:700;display:block;margin-top:2px;font-size:.8rem;}
+
+.btn-row{display:flex;gap:10px;margin-top:18px;}
+.btn-row button{flex:1;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;border-radius:13px;padding:14px;border:none;transition:.18s;}
+.btn-row button:hover{transform:translateY(-2px);}
+.btn-primary{color:#06241f;background:linear-gradient(135deg,var(--accent),#39e6c5);}
+.btn-ghost{color:var(--text);background:var(--surface2);border:1px solid var(--border) !important;}
+
+.footer{text-align:center;color:var(--muted);font-size:.72rem;margin-top:14px;opacity:.7;}
+
+@media (max-width:420px){
+  h1{font-size:1.6rem;}
+  .q-text{font-size:1.08rem;}
+  .grade{font-size:4rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== TITLE ===== -->
+  <section id="screen-title" class="screen active">
+    <div class="card">
+      <span class="title-badge">Grammar Quest 04</span>
+      <h1>It-for-to <span class="accent">バトル</span> ⭐</h1>
+      <p class="subtitle">宇宙モンスターとたたかいながら「形式主語 it」の文法をマスターしよう！</p>
+
+      <div class="formula">
+        <span class="label">★ 今日の公式</span>
+        <div class="pattern">It is <b>[形容詞]</b> for <b>[人]</b> to <b>[動詞の原形]</b>.</div>
+        <div class="desc">「(人)にとって〜することは[形容詞]だ」<br>
+          ・<b style="color:var(--accent)">It</b> = 形式主語（仮の主語）。本当の主語は to 以下。<br>
+          ・<b style="color:var(--accent)">for + 人</b> =「(人)にとって」。代名詞は目的格(me, him, us…)。<br>
+          ・<b style="color:var(--accent)">to + 動詞の原形</b> =「〜すること」。</div>
+        <div class="ex">例) <b>It is easy for me to swim.</b><br>（私にとって泳ぐことは簡単だ。）</div>
+      </div>
+
+      <div class="section-label">⚔️ ステージ（敵）をえらぼう</div>
+      <div class="levels" id="levels"></div>
+
+      <div class="section-label">❤️ ライフ（むずかしさ）</div>
+      <div class="lives-select" id="livesSelect"></div>
+
+      <button class="start-btn" id="startBtn">バトル開始！ ▶</button>
+      <p class="footer">10問先取りで敵をたおせ！正解＝こうげき／不正解＝ライフ−1</p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ / BATTLE ===== -->
+  <section id="screen-quiz" class="screen">
+    <div class="hud">
+      <div class="stat"><div class="v" id="hudScore">0</div><div class="l">スコア</div></div>
+      <div class="stat"><div class="v" id="hudStreak">0</div><div class="l">連続正解</div></div>
+      <div class="stat"><div class="v" id="hudAcc">100%</div><div class="l">正解率</div></div>
+      <div class="stat"><div class="v" id="hudProg">1/10</div><div class="l">問題</div></div>
+    </div>
+
+    <div class="battle" id="battle">
+      <div class="enemy-row">
+        <div class="enemy-info">
+          <div class="mon-name"><span id="enemyName">？？？</span></div>
+          <div class="hpbar"><i id="enemyHp" style="width:100%"></i></div>
+          <div class="hp-text" id="enemyHpText">HP 10/10</div>
+        </div>
+        <div class="mon enemy-mon" id="enemyMon">👾</div>
+      </div>
+      <div class="player-row">
+        <div class="mon" id="playerMon">🌟</div>
+        <div class="player-info">
+          <div class="mon-name">スター（あなたの相棒）</div>
+          <div class="lives-disp" id="livesDisp">❤️❤️❤️</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="q-type" id="qType">空欄を埋めよう</span>
+      <div class="q-text" id="qText"></div>
+      <div class="hint" id="qHint">💡 </div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback">
+        <div class="verdict" id="verdict"></div>
+        <div class="exp" id="exp"></div>
+        <div class="full" id="full"></div>
+      </div>
+      <button class="next-btn hidden" id="nextBtn">次の問題へ →</button>
+    </div>
+  </section>
+
+  <!-- ===== GAME OVER ===== -->
+  <section id="screen-gameover" class="screen">
+    <div class="card center">
+      <div class="big-emoji">💀</div>
+      <div class="go-title">ゲームオーバー</div>
+      <p class="subtitle" style="margin-bottom:10px;">スター は たおれてしまった…</p>
+      <div class="res-stats">
+        <div class="box"><div class="v" id="goScore">0</div><div class="l">スコア</div></div>
+        <div class="box"><div class="v" id="goClear">0/10</div><div class="l">正解数</div></div>
+      </div>
+      <p class="subtitle" style="font-size:.86rem;">あきらめずにもう一度ちょうせん！<br>公式を見直すと次はきっとたおせるよ。</p>
+      <div class="btn-row">
+        <button class="btn-ghost" id="goResultBtn">結果を見る 📊</button>
+        <button class="btn-primary" id="goRetryBtn">もう一度 🔁</button>
+      </div>
+      <button class="btn-ghost" style="width:100%;margin-top:10px;border-radius:13px;padding:13px;font-weight:900;cursor:pointer;font-family:inherit;color:var(--text);" id="goTitleBtn">タイトルへもどる</button>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="screen-result" class="screen">
+    <div class="card center">
+      <div id="newBestWrap"></div>
+      <div class="res-title" id="resHeadline">バトル結果</div>
+      <div class="grade" id="grade">A</div>
+      <div class="res-stats">
+        <div class="box"><div class="v" id="resScore">0</div><div class="l">スコア</div></div>
+        <div class="box"><div class="v" id="resCorrect">0/10</div><div class="l">正解数</div></div>
+        <div class="box"><div class="v" id="resBest">0</div><div class="l">ベスト</div></div>
+      </div>
+      <div class="review">
+        <h3>📝 問題のふりかえり</h3>
+        <div id="reviewList"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" id="resTitleBtn">タイトルへ</button>
+        <button class="btn-primary" id="resRetryBtn">もう一度 🔁</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ===================== データ ===================== */
+const LEVEL_META = {
+  1:{key:'1', emoji:'🌱', name:'Level 1 ・ 基本', meta:'公式を覚えよう（超やさしい）', enemy:'クイズスライム', enemyEmoji:'👾'},
+  2:{key:'2', emoji:'🌿', name:'Level 2 ・ 応用', meta:'使い分け・語順・誤り訂正', enemy:'ナゾの宇宙人', enemyEmoji:'🛸'},
+  3:{key:'3', emoji:'🔥', name:'Level 3 ・ 超難問', meta:'ひっかけ・for vs of・文意判断', enemy:'グラムドラゴン', enemyEmoji:'🐉'}
+};
+const LS_PREFIX = 'gq_itfor_lv';
+
+/*QSTART*/const QUESTIONS = {
+1:[
+ {type:'空欄を埋めよう', q:'It is easy _____ me to swim.', hint:'「〜にとって」を表す語だよ。', options:['for','to','of','at'], answer:0, explanation:'「(人)にとって」は〈for + 人〉。It is ... for 人 to ~. の形だよ。', full:'It is easy for me to swim.\n（私にとって泳ぐことは簡単だ。）'},
+ {type:'空欄を埋めよう', q:'It is fun for me _____ play soccer.', hint:'動詞 play の前に来る語。', options:['to','for','of','in'], answer:0, explanation:'「〜すること」は〈to + 動詞の原形〉。', full:'It is fun for me to play soccer.\n（私にとってサッカーをすることは楽しい。）'},
+ {type:'空欄を埋めよう', q:'It is important _____ us to study English.', hint:'「(私たち)にとって」。', options:['for','to','with','of'], answer:0, explanation:'〈for + 人〉で「(人)にとって」。us は「私たち」。', full:'It is important for us to study English.\n（私たちにとって英語を勉強することは大切だ。）'},
+ {type:'空欄を埋めよう', q:'It is hard for him _____ cook.', hint:'動詞 cook の前。', options:['to','for','of','do'], answer:0, explanation:'to + 動詞の原形 で「〜すること」。', full:'It is hard for him to cook.\n（彼にとって料理することは難しい。）'},
+ {type:'日本語訳を選ぼう', q:'It is easy for me to read English.', hint:'It is ... for 人 to ~. =「(人)にとって〜することは…だ」', options:['私にとって英語を読むことは簡単だ。','私は英語を読むのが嫌いだ。','英語を読むのは私の仕事だ。','私は英語を読みたい。'], answer:0, explanation:'easy=簡単な、for me=私にとって、to read=読むこと。', full:'It is easy for me to read English.\n（私にとって英語を読むことは簡単だ。）'},
+ {type:'日本語訳を選ぼう', q:'It is difficult for her to sing well.', hint:'difficult=難しい。', options:['彼女にとって上手に歌うことは難しい。','彼女は歌が上手だ。','彼女は歌うのが好きだ。','上手に歌うのは難しくない。'], answer:0, explanation:'difficult=難しい、for her=彼女にとって、to sing=歌うこと。', full:'It is difficult for her to sing well.\n（彼女にとって上手に歌うことは難しい。）'},
+ {type:'空欄を埋めよう', q:'It is _____ for me to play games.（私にとってゲームをするのは楽しい）', hint:'「楽しい」を表す形容詞。', options:['fun','play','me','to'], answer:0, explanation:'fun は「楽しい」という意味の形容詞。It is [形容詞] for 人 to ~.', full:'It is fun for me to play games.\n（私にとってゲームをすることは楽しい。）'},
+ {type:'空欄を埋めよう', q:'It is _____ for us to help others.（私たちにとって他人を助けることは大切だ）', hint:'「大切な」を表す形容詞。', options:['important','help','for','us'], answer:0, explanation:'important=大切な。', full:'It is important for us to help others.\n（私たちにとって他人を助けることは大切だ。）'},
+ {type:'日本語訳を選ぼう', q:'It is fun for us to play in the park.', hint:'fun=楽しい、park=公園。', options:['私たちにとって公園で遊ぶことは楽しい。','私たちは公園が好きだ。','公園で遊ぶのは難しい。','私たちは公園に行きたい。'], answer:0, explanation:'fun=楽しい、for us=私たちにとって、to play=遊ぶこと。', full:'It is fun for us to play in the park.\n（私たちにとって公園で遊ぶことは楽しい。）'},
+ {type:'空欄を埋めよう', q:'It is easy _____ Tom to ski.', hint:'人の名前の前も同じ語。', options:['for','to','of','by'], answer:0, explanation:'人の名前の前も for。It is easy for Tom to ski.', full:'It is easy for Tom to ski.\n（トムにとってスキーをすることは簡単だ。）'},
+ {type:'空欄を埋めよう', q:'It is good for you to _____ vegetables.', hint:'「食べる」の原形。', options:['eat','eating','ate','eats'], answer:0, explanation:'to の後ろは必ず動詞の原形。to eat。', full:'It is good for you to eat vegetables.\n（あなたにとって野菜を食べることは体に良い。）'},
+ {type:'日本語訳を選ぼう', q:'It is important for you to sleep well.', hint:'sleep well=よく眠る。', options:['あなたにとってよく眠ることは大切だ。','あなたはよく眠っている。','よく眠るのは簡単だ。','あなたは眠りたい。'], answer:0, explanation:'important=大切、for you=あなたにとって、to sleep=眠ること。', full:'It is important for you to sleep well.\n（あなたにとってよく眠ることは大切だ。）'},
+ {type:'空欄を埋めよう', q:'It _____ easy for me to swim.', hint:'「〜だ」を表す be 動詞。It は三人称単数。', options:['is','are','am','be'], answer:0, explanation:'主語 It は三人称単数なので is。', full:'It is easy for me to swim.\n（私にとって泳ぐことは簡単だ。）'},
+ {type:'空欄を埋めよう', q:'It is hard for me to _____ a bike.', hint:'「(自転車に)乗る」の原形。', options:['ride','riding','rode','rides'], answer:0, explanation:'to の後ろは動詞の原形 ride。', full:'It is hard for me to ride a bike.\n（私にとって自転車に乗ることは難しい。）'},
+ {type:'日本語訳を選ぼう', q:'It is dangerous for children to swim here.', hint:'dangerous=危険な、children=子どもたち。', options:['子どもたちがここで泳ぐのは危険だ。','子どもたちはここで泳ぎたい。','ここで泳ぐのは楽しい。','子どもたちは泳ぐのが上手だ。'], answer:0, explanation:'dangerous=危険、for children=子どもたちにとって、to swim=泳ぐこと。', full:'It is dangerous for children to swim here.\n（子どもたちがここで泳ぐのは危険だ。）'},
+ {type:'空欄を埋めよう', q:'It is _____ for me to get up early.（私にとって早起きは難しい）', hint:'「難しい」を表す形容詞。', options:['hard','get','early','for'], answer:0, explanation:'hard=難しい。It is hard for 人 to ~.', full:'It is hard for me to get up early.\n（私にとって早起きすることは難しい。）'},
+ {type:'空欄を埋めよう', q:'It is easy for _____ to use a computer.（彼にとって）', hint:'「彼」を表す語（for の後ろの形）。', options:['him','he','his','they'], answer:0, explanation:'for の後ろの代名詞は目的格。「彼」は him。', full:'It is easy for him to use a computer.\n（彼にとってコンピュータを使うことは簡単だ。）'},
+ {type:'日本語訳を選ぼう', q:'It is fun for him to play the guitar.', hint:'play the guitar=ギターをひく。', options:['彼にとってギターをひくことは楽しい。','彼はギターがほしい。','ギターをひくのは難しい。','彼はギターをひきたい。'], answer:0, explanation:'fun=楽しい、for him=彼にとって、to play=ひくこと。', full:'It is fun for him to play the guitar.\n（彼にとってギターをひくことは楽しい。）'},
+ {type:'空欄を埋めよう', q:'It is good for us _____ exercise every day.', hint:'動詞 exercise の前。', options:['to','for','of','at'], answer:0, explanation:'「〜すること」は to + 動詞の原形。', full:'It is good for us to exercise every day.\n（私たちにとって毎日運動することは体に良い。）'},
+ {type:'日本語訳を選ぼう', q:'It is easy for them to speak English.', hint:'them=彼ら、speak=話す。', options:['彼らにとって英語を話すことは簡単だ。','彼らは英語を話したい。','英語を話すのは大切だ。','彼らは英語が好きだ。'], answer:0, explanation:'for them=彼らにとって、to speak=話すこと。', full:'It is easy for them to speak English.\n（彼らにとって英語を話すことは簡単だ。）'}
+],
+2:[
+ {type:'正しい文を選ぼう', q:'「私にとって泳ぐことは簡単だ。」を正しく表す文は？', hint:'It is [形容詞] for [人] to [動詞の原形].', options:['It is easy for me to swim.','It is easy for I to swim.','It is easy to me for swim.','It is easy for me swim.'], answer:0, explanation:'for+目的格(me)、to+動詞の原形(swim)。語順は It is 形容詞 for 人 to 動詞。', full:'It is easy for me to swim.\n（私にとって泳ぐことは簡単だ。）'},
+ {type:'語順を選ぼう', q:'正しい語順の文を選ぼう。（彼にとって日本語を学ぶことは難しい）', hint:'It is → 形容詞 → for 人 → to 動詞。', options:['It is difficult for him to learn Japanese.','It is for him difficult to learn Japanese.','It difficult is for him to learn Japanese.','It is difficult to learn for him Japanese.'], answer:0, explanation:'It is [形容詞] for [人] to [動詞]. の順。', full:'It is difficult for him to learn Japanese.\n（彼にとって日本語を学ぶことは難しい。）'},
+ {type:'誤りを選ぼう', q:'誤っている部分はどれ？\nIt is important for we to recycle.', hint:'for の後ろの代名詞の形に注目。', options:['we','important','for','to recycle'], answer:0, explanation:'for の後ろは目的格。we → us が正しい。', full:'It is important for us to recycle.\n（私たちにとってリサイクルすることは大切だ。）'},
+ {type:'誤りを選ぼう', q:'誤っている部分はどれ？\nIt is hard for her to getting up early.', hint:'to の後ろの動詞の形。', options:['getting','hard','for her','early'], answer:0, explanation:'to の後ろは動詞の原形。getting → get。', full:'It is hard for her to get up early.\n（彼女にとって早起きすることは難しい。）'},
+ {type:'正しい文を選ぼう', q:'「彼らにとってその問題を解くことは難しかった。」（過去の文）', hint:'過去の文では is → was。', options:['It was difficult for them to solve the problem.','It is difficult for them to solve the problem.','It was difficult for they to solve the problem.','It was difficult for them solving the problem.'], answer:0, explanation:'過去なので was、目的格 them、to+原形 solve。', full:'It was difficult for them to solve the problem.\n（彼らにとってその問題を解くことは難しかった。）'},
+ {type:'空欄を埋めよう', q:'It is necessary _____ students to do homework.', hint:'「(生徒)にとって」。', options:['for','to','of','that'], answer:0, explanation:'〈for + 人〉で意味上の主語を表す。', full:'It is necessary for students to do homework.\n（生徒にとって宿題をすることは必要だ。）'},
+ {type:'語順を選ぼう', q:'並べかえて正しい文は？\n[ to / for / it / her / is / easy / dance ]', hint:'It is 形容詞 for 人 to 動詞。', options:['It is easy for her to dance.','It is for her easy to dance.','It easy is for her to dance.','It is easy to dance for her.'], answer:0, explanation:'It is [形容詞] for [人] to [動詞]. の語順。', full:'It is easy for her to dance.\n（彼女にとって踊ることは簡単だ。）'},
+ {type:'誤りを選ぼう', q:'誤っている部分はどれ？\nIt are good for you to read books.', hint:'主語 It に合う be 動詞。', options:['are','good','for you','to read'], answer:0, explanation:'主語 It は三人称単数なので is。are → is。', full:'It is good for you to read books.\n（あなたにとって本を読むことは良いことだ。）'},
+ {type:'正しい文を選ぼう', q:'「私たちにとって自然を守ることは大切だ。」protect nature', hint:'protect=守る、nature=自然。', options:['It is important for us to protect nature.','It is important for we to protect nature.','It is important for us protecting nature.','We is important to protect nature.'], answer:0, explanation:'目的格 us、to+原形 protect。', full:'It is important for us to protect nature.\n（私たちにとって自然を守ることは大切だ。）'},
+ {type:'使い分けを選ぼう', q:'It is hard for _____ to remember kanji.（私たちにとって）', hint:'「私たち」の目的格。', options:['us','we','our','they'], answer:0, explanation:'for の後ろは目的格。「私たち」は us。', full:'It is hard for us to remember kanji.\n（私たちにとって漢字を覚えることは難しい。）'},
+ {type:'誤りを選ぼう', q:'誤っている部分はどれ？\nIt is fun for me play tennis.', hint:'「〜すること」を表す部分が足りない。', options:['play','fun','for me','It is'], answer:0, explanation:'「テニスをすること」は to play。play → to play。', full:'It is fun for me to play tennis.\n（私にとってテニスをすることは楽しい。）'},
+ {type:'語順を選ぼう', q:'正しい語順は？（あなたにとって毎日練習することは必要だ）', hint:'It is 形容詞 for 人 to 動詞。', options:['It is necessary for you to practice every day.','It is necessary to practice for you every day.','It necessary is for you to practice every day.','It is for you necessary to practice every day.'], answer:0, explanation:'It is [形容詞] for [人] to [動詞]. の順。', full:'It is necessary for you to practice every day.\n（あなたにとって毎日練習することは必要だ。）'},
+ {type:'正しい文を選ぼう', q:'「子どもにとって早く寝ることは大切だ。」go to bed early', hint:'children=子どもたち。', options:['It is important for children to go to bed early.','It is important for children going to bed early.','It is important to children for go to bed early.','It is important for child to go to bed early.'], answer:0, explanation:'for children、to+原形 go。', full:'It is important for children to go to bed early.\n（子どもにとって早く寝ることは大切だ。）'},
+ {type:'誤りを選ぼう', q:'誤っている部分はどれ？\nIt is easy of me to ski.', hint:'「(人)にとって」を表す語。easy のとき。', options:['of','easy','me','to ski'], answer:0, explanation:'easy など“ことの性質”は for を使う。of → for。', full:'It is easy for me to ski.\n（私にとってスキーをすることは簡単だ。）'},
+ {type:'文意判断', q:'It is _____ for us to cross this road.（この道をわたるのは危険だ）', hint:'「危険な」を表す形容詞。', options:['dangerous','safe','easy','fun'], answer:0, explanation:'文意から「危険な」=dangerous。', full:'It is dangerous for us to cross this road.\n（私たちにとってこの道をわたることは危険だ。）'},
+ {type:'正しい文を選ぼう', q:'「彼にとって朝食を作ることは簡単だ。」cook breakfast', hint:'for + 目的格、to + 原形。', options:['It is easy for him to cook breakfast.','It is easy for he to cook breakfast.','It is easy him to cook breakfast.','It is easy for him cooking breakfast.'], answer:0, explanation:'for him、to cook。', full:'It is easy for him to cook breakfast.\n（彼にとって朝食を作ることは簡単だ。）'},
+ {type:'語順を選ぼう', q:'並べかえて正しい文は？\n[ for / it / to / them / is / win / possible ]', hint:'possible=可能な。', options:['It is possible for them to win.','It is for them possible to win.','It possible is for them to win.','It is possible to them for win.'], answer:0, explanation:'It is [形容詞] for [人] to [動詞]. の順。', full:'It is possible for them to win.\n（彼らにとって勝つことは可能だ。）'},
+ {type:'誤りを選ぼう', q:'誤っている部分はどれ？\nIt is difficult for him to speaks English.', hint:'to の後ろの動詞の形。', options:['speaks','difficult','for him','It is'], answer:0, explanation:'to の後ろは原形。speaks → speak。', full:'It is difficult for him to speak English.\n（彼にとって英語を話すことは難しい。）'},
+ {type:'正しい文を選ぼう', q:'「私にとって彼を助けることは簡単だ。」help him', hint:'for me（目的格）、to help（原形）。', options:['It is easy for me to help him.','It is easy for I to help he.','It is easy to me to help him.','It is easy for me help him.'], answer:0, explanation:'for me、to help him。', full:'It is easy for me to help him.\n（私にとって彼を助けることは簡単だ。）'},
+ {type:'空欄を埋めよう', q:'_____ is interesting for me to learn history.', hint:'形式主語（仮の主語）として文頭に置く語。', options:['It','That','This','He'], answer:0, explanation:'形式主語の it。本当の主語は to learn history。', full:'It is interesting for me to learn history.\n（私にとって歴史を学ぶことは面白い。）'}
+],
+3:[
+ {type:'for vs of', q:'It is kind _____ you to help me.（手伝ってくれて親切だね）', hint:'「親切」など“人の性質”を表す形容詞のときは…？', options:['of','for','to','with'], answer:0, explanation:'kind, nice, polite など“人の性格・態度”は of を使う（It is kind of you=あなたは親切だ）。easy/difficult など“ことの性質”は for。', full:'It is kind of you to help me.\n（私を助けてくれてあなたは親切ですね。）'},
+ {type:'for vs of', q:'It is careless _____ him to make such a mistake.', hint:'careless（不注意な）は人の性質？', options:['of','for','to','at'], answer:0, explanation:'careless は人の性質を表すので of。It is careless of him=彼は不注意だ。', full:'It is careless of him to make such a mistake.\n（そんなミスをするなんて彼は不注意だ。）'},
+ {type:'for が入るのはどれ', q:'空所に for が入る文はどれ？', hint:'“ことの性質(難しい/簡単)”は for、“人の性質(親切/賢い)”は of。', options:['It is hard ( ) me to wake up early.','It is nice ( ) you to say so.','It is kind ( ) her to help us.','It is clever ( ) him to solve it.'], answer:0, explanation:'hard（難しい＝ことの性質）は for。nice/kind/clever は人の性質で of。', full:'It is hard for me to wake up early.\n（私にとって早起きするのは難しい。）'},
+ {type:'文意判断', q:'文意に合う形容詞は？\nIt is _____ for beginners to use this app. They can use it easily.', hint:'2文目「簡単に使える」がヒント。', options:['easy','difficult','impossible','dangerous'], answer:0, explanation:'「簡単に使える」とあるので easy。', full:'It is easy for beginners to use this app.\n（初心者にとってこのアプリを使うことは簡単だ。）'},
+ {type:'書きかえ（that節）', q:'"It is important for you to study." とほぼ同じ意味の文は？', hint:'for 人 to ~ ≒ that 人 (should) ~', options:['It is important that you (should) study.','It is important you study importantly.','You are important to study.','It studies importantly for you.'], answer:0, explanation:'It is 形容詞 for 人 to 動詞 は that 節で書きかえられることがある。', full:'It is important for you to study.\n＝ It is important that you (should) study.\n（あなたが勉強することは大切だ。）'},
+ {type:'ひっかけ問題', q:'下線部の it が“形式主語”なのはどれ？', hint:'形式主語の it は「それ」と訳さない。', options:['It is easy for me to read this book.','I bought a book. It is interesting.','Look at it. It is so cute.','Where is my pen? It is on the desk.'], answer:0, explanation:'1だけ it が形式主語で、本当の主語は to read this book。他は「それ」を指す代名詞。', full:'It is easy for me to read this book.\n（私にとってこの本を読むことは簡単だ。）'},
+ {type:'vs 過去形', q:'「私が若かったころ、外で遊ぶことは楽しかった。」に最も合う文は？', hint:'過去の状態 → was。', options:['It was fun for me to play outside.','It is fun for me to play outside.','It was fun for I to play outside.','It was fun for me to playing outside.'], answer:0, explanation:'過去なので was、目的格 me、to+原形 play。', full:'It was fun for me to play outside.\n（私にとって外で遊ぶことは楽しかった。）'},
+ {type:'ひっかけ問題', q:'文法的に正しい文はどれ？', hint:'主語・for・to の形すべてに注意。', options:['It is necessary for us to save water.','It is necessary for us saving water.','It is necessary of us to save water.','It is necessary for we to save water.'], answer:0, explanation:'necessary はことの性質→for。目的格 us、to+原形 save。', full:'It is necessary for us to save water.\n（私たちにとって水を大切にすることは必要だ。）'},
+ {type:'文意判断', q:'文意に合う形容詞は？\nIt is _____ for him to climb that mountain alone. It could be deadly.', hint:'deadly（命にかかわる）がヒント。', options:['dangerous','easy','fun','boring'], answer:0, explanation:'「命にかかわる」とあるので dangerous。', full:'It is dangerous for him to climb that mountain alone.\n（彼が一人であの山に登るのは危険だ。）'},
+ {type:'for vs of', q:'「私を手伝ってくれるなんて、君は優しいね。」を表す文は？', hint:'「優しい(=人の性質)」のときは of。', options:['It is kind of you to help me.','It is kind for you to help me.','It is kind you to help me.','You are kind for help me.'], answer:0, explanation:'kind は人の性質→of。It is kind of you=君は優しい。', full:'It is kind of you to help me.\n（私を手伝ってくれるなんて、君は優しいね。）'},
+ {type:'ひっかけ問題', q:'"It is easy for Ken to answer the question." の意味として正しいのは？', hint:'for Ken は「ケンにとって」。', options:['ケンにとってその質問に答えるのは簡単だ。','その質問はケンに答えるのが簡単だ。','ケンは簡単な質問だ。','質問に答えるのはケンには無理だ。'], answer:0, explanation:'for Ken=ケンにとって、to answer=答えること。', full:'It is easy for Ken to answer the question.\n（ケンにとってその質問に答えることは簡単だ。）'},
+ {type:'文意判断', q:'文意に合う形容詞は？\nIt is _____ for a child to lift this box. The box is too heavy.', hint:'too heavy（重すぎる）→持ち上げられない。', options:['impossible','easy','fun','simple'], answer:0, explanation:'重すぎて持ち上げられない→impossible（不可能）。', full:'It is impossible for a child to lift this box.\n（子どもにとってこの箱を持ち上げるのは不可能だ。）'},
+ {type:'ひっかけ問題', q:'「あなたにとって英語を学ぶことは難しいですか？」の正しい疑問文は？', hint:'be 動詞を前に出す。', options:['Is it difficult for you to learn English?','It is difficult for you to learn English?','Does it difficult for you to learn English?','Is difficult it for you to learn English?'], answer:0, explanation:'疑問文は be 動詞 is を文頭へ。Is it ... for 人 to ~?', full:'Is it difficult for you to learn English?\n（あなたにとって英語を学ぶことは難しいですか？）'},
+ {type:'of が入るのはどれ', q:'空所に of が入る文はどれ？', hint:'“人の性質(賢い/失礼な)”のときは of。', options:['It is rude ( ) him to say that.','It is hard ( ) him to say that.','It is important ( ) him to say that.','It is necessary ( ) him to say that.'], answer:0, explanation:'rude（失礼な）は人の性質→of。他はことの性質→for。', full:'It is rude of him to say that.\n（そんなことを言うなんて彼は失礼だ。）'},
+ {type:'正しい文を選ぼう', q:'「お年寄りにとって、その階段を上るのは大変だ。」elderly people / hard', hint:'hard は for を使う。to の後ろは原形。', options:['It is hard for elderly people to go up the stairs.','It is hard of elderly people to go up the stairs.','It is hard for elderly people going up the stairs.','It is hard elderly people to go up the stairs.'], answer:0, explanation:'hard→for、to+原形 go。', full:'It is hard for elderly people to go up the stairs.\n（お年寄りにとってその階段を上るのは大変だ。）'},
+ {type:'書きかえ', q:'"It is dangerous for children to play with fire." とほぼ同じ意味の文は？', hint:'for 人 to ~ を「人が〜すること」と考える。', options:['Children playing with fire is dangerous.','Children are dangerous to play fire.','Fire is dangerous for children playing.','It is dangerous children play fire.'], answer:0, explanation:'「子どもが火で遊ぶことは危険だ」。動名詞主語でも表せる。', full:'It is dangerous for children to play with fire.\n（子どもが火で遊ぶことは危険だ。）'},
+ {type:'ひっかけ問題', q:'正しい文はどれ？', hint:'be 動詞・for・to のすべてに注意。', options:['It is exciting for Tom to watch soccer games.','It are exciting for Tom to watch soccer games.','It is exciting for Tom watching soccer games.','It is exciting to Tom for watch soccer games.'], answer:0, explanation:'主語 It は is、人の前は for、to+原形 watch。', full:'It is exciting for Tom to watch soccer games.\n（トムにとってサッカーの試合を見ることはわくわくする。）'},
+ {type:'文意判断', q:'「宿題を手伝ってくれて、あなたはとても親切だ。」に最も合う文は？', hint:'親切＝人の性質。', options:['It is very kind of you to help me with my homework.','It is very kind for you to help me with my homework.','It is very kindly of you to help me with my homework.','You are very kind for helping my homework to me.'], answer:0, explanation:'kind は人の性質→of。It is kind of you to ~.', full:'It is very kind of you to help me with my homework.\n（宿題を手伝ってくれて、あなたはとても親切ですね。）'},
+ {type:'ひっかけ問題', q:'文法的に正しいのはどれ？', hint:'形式主語の It は省略できない。', options:['It is easy for me to use this tool.','Is easy for me to use this tool.','For me is easy to use this tool.','Easy is it for me to use this tool.'], answer:0, explanation:'形式主語 It は必ず必要。文頭に置く。', full:'It is easy for me to use this tool.\n（私にとってこの道具を使うことは簡単だ。）'},
+ {type:'総合ひっかけ', q:'「真実を話すなんて彼女は勇敢だった。」brave / tell the truth', hint:'brave(勇敢な)は人の性質→of。過去→was。', options:['It was brave of her to tell the truth.','It was brave for her to tell the truth.','It was brave of she to tell the truth.','It is brave of her to telling the truth.'], answer:0, explanation:'brave＝人の性質→of、過去→was、目的格 her、to+原形 tell。', full:'It was brave of her to tell the truth.\n（真実を話すなんて彼女は勇敢だった。）'}
+]
+};/*QEND*/
+
+/* ===================== ロジック ===================== */
+const TOTAL_Q = 10;
+let sel = {level:1, lives:3};
+let game = null;
+
+/* ---- 画面切り替え ---- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ---- シャッフル ---- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+/* ---- タイトル描画 ---- */
+function buildTitle(){
+  const lv = document.getElementById('levels');
+  lv.innerHTML='';
+  [1,2,3].forEach(n=>{
+    const m = LEVEL_META[n];
+    const best = localStorage.getItem(LS_PREFIX+n) || 0;
+    const b = document.createElement('button');
+    b.className='level-btn'+(sel.level===n?' selected':'');
+    b.innerHTML = '<span class="emoji">'+m.emoji+'</span>'+
+      '<span class="info"><span class="name">'+m.name+'</span><span class="meta">'+m.meta+'</span></span>'+
+      '<span class="best">BEST<br>'+best+'</span>';
+    b.onclick = ()=>{ sel.level=n; buildTitle(); };
+    lv.appendChild(b);
+  });
+  const ls = document.getElementById('livesSelect');
+  ls.innerHTML='';
+  [{n:3,t:'かんたん'},{n:2,t:'ふつう'},{n:1,t:'むずかしい'}].forEach(o=>{
+    const b = document.createElement('button');
+    b.className='life-btn'+(sel.lives===o.n?' selected':'');
+    b.innerHTML='<div class="hearts">'+'❤️'.repeat(o.n)+'</div><div class="lvl">'+o.t+'</div>';
+    b.onclick=()=>{ sel.lives=o.n; buildTitle(); };
+    ls.appendChild(b);
+  });
+}
+
+/* ---- ゲーム開始 ---- */
+function startGame(){
+  const pool = shuffle(QUESTIONS[sel.level]).slice(0,TOTAL_Q).map(q=>{
+    const correctText = q.options[q.answer];
+    const shuffled = shuffle(q.options);
+    return {
+      type:q.type, q:q.q, hint:q.hint, explanation:q.explanation, full:q.full,
+      options:shuffled, answer:shuffled.indexOf(correctText)
+    };
+  });
+  game = {
+    questions:pool, current:0, score:0, streak:0, correct:0, answered:0,
+    lives:sel.lives, maxLives:sel.lives, level:sel.level, results:[]
+  };
+  const m = LEVEL_META[sel.level];
+  document.getElementById('enemyName').textContent = m.enemy;
+  document.getElementById('enemyMon').textContent = m.enemyEmoji;
+  show('quiz');
+  renderQuestion();
+}
+
+/* ---- 問題描画 ---- */
+function renderQuestion(){
+  const q = game.questions[game.current];
+  document.getElementById('qType').textContent = q.type;
+  // 空欄をハイライト
+  document.getElementById('qText').innerHTML =
+    q.q.replace(/_____/g,'<span class="blank">_____</span>');
+  document.getElementById('qHint').innerHTML = '💡 '+q.hint;
+
+  const opts = document.getElementById('opts');
+  opts.innerHTML='';
+  const keys=['A','B','C','D'];
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML='<span class="key">'+keys[i]+'</span><span>'+opt+'</span>';
+    b.onclick=()=>selectAnswer(i);
+    opts.appendChild(b);
+  });
+
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('nextBtn').classList.add('hidden');
+  updateHUD();
+  updateBattle();
+}
+
+/* ---- HUD更新 ---- */
+function updateHUD(){
+  document.getElementById('hudScore').textContent = game.score;
+  document.getElementById('hudStreak').textContent = game.streak;
+  const acc = game.answered>0 ? Math.round(game.correct/game.answered*100) : 100;
+  document.getElementById('hudAcc').textContent = acc+'%';
+  document.getElementById('hudProg').textContent = (game.current+1)+'/'+TOTAL_Q;
+}
+
+/* ---- バトル表示 ---- */
+function updateBattle(){
+  const remain = TOTAL_Q - game.current; // これから倒すぶん
+  const pct = Math.max(0, Math.round(remain/TOTAL_Q*100));
+  document.getElementById('enemyHp').style.width = pct+'%';
+  document.getElementById('enemyHpText').textContent = 'HP '+remain+'/'+TOTAL_Q;
+  let hearts='';
+  for(let i=0;i<game.maxLives;i++){
+    hearts += i<game.lives ? '❤️' : '<span class="lost">🖤</span>';
+  }
+  document.getElementById('livesDisp').innerHTML = hearts;
+}
+
+/* ---- 回答 ---- */
+function selectAnswer(i){
+  const q = game.questions[game.current];
+  const isCorrect = (i===q.answer);
+  game.answered++;
+
+  // 選択肢を固定＆色分け
+  const btns = document.querySelectorAll('#opts .opt');
+  btns.forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.answer) b.classList.add('correct');
+    else if(idx===i) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  const battle = document.getElementById('battle');
+  const enemyMon = document.getElementById('enemyMon');
+  const playerMon = document.getElementById('playerMon');
+
+  if(isCorrect){
+    game.correct++;
+    game.streak++;
+    let bonus = Math.min((game.streak-1)*10, 50);
+    if(game.streak<2) bonus=0;
+    game.score += 100 + bonus;
+    battle.classList.add('hit-enemy');
+    enemyMon.classList.add('shake');
+    playerMon.classList.add('pop');
+    setTimeout(()=>{battle.classList.remove('hit-enemy');enemyMon.classList.remove('shake');playerMon.classList.remove('pop');},500);
+    showFeedback(true, q, bonus);
+  } else {
+    game.streak=0;
+    game.lives--;
+    battle.classList.add('hit-player');
+    playerMon.classList.add('shake');
+    setTimeout(()=>{battle.classList.remove('hit-player');playerMon.classList.remove('shake');},500);
+    showFeedback(false, q, 0);
+  }
+
+  game.results.push({q:q.q, type:q.type, correct:isCorrect, answerText:q.options[q.answer], full:q.full});
+  updateHUD();
+  updateBattle();
+}
+
+/* ---- フィードバック表示（自動遷移しない！） ---- */
+function showFeedback(ok, q, bonus){
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show '+(ok?'ok':'ng');
+  const m = LEVEL_META[game.level];
+  if(ok){
+    let txt = '✅ せいかい！　「'+m.enemy+'」にこうげき成功！';
+    if(bonus>0) txt += '（連続ボーナス +'+bonus+'pt）';
+    document.getElementById('verdict').textContent = txt;
+  } else {
+    document.getElementById('verdict').textContent =
+      '❌ ミス！　'+m.enemy+'のこうげき！ スターは ライフを1うしなった…';
+  }
+  document.getElementById('exp').textContent = q.explanation;
+  document.getElementById('full').innerHTML = '📘 <b>'+q.full.replace(/\n/g,'</b><br>').replace(/<\/b><br>$/,'</b>');
+
+  // ★ 重要：ライフ0でも自動遷移せず、必ずボタンで進む
+  const nb = document.getElementById('nextBtn');
+  nb.classList.remove('hidden');
+  if(game.lives<=0){
+    nb.textContent='ゲームオーバーへ 💀';
+    nb.onclick=()=>showGameOver();
+  } else if(game.current+1>=game.questions.length){
+    nb.textContent='けっかを見る 🏆';
+    nb.onclick=()=>showResult(false);
+  } else {
+    nb.textContent='次の問題へ →';
+    nb.onclick=()=>nextQuestion();
+  }
+}
+
+function nextQuestion(){
+  game.current++;
+  renderQuestion();
+}
+
+/* ---- ゲームオーバー ---- */
+function showGameOver(){
+  document.getElementById('goScore').textContent = game.score;
+  document.getElementById('goClear').textContent = game.correct+'/'+TOTAL_Q;
+  show('gameover');
+}
+
+/* ---- リザルト ---- */
+function showResult(){
+  // ベスト更新
+  const key = LS_PREFIX+game.level;
+  const prevBest = parseInt(localStorage.getItem(key)||'0',10);
+  const isNewBest = game.score>prevBest;
+  if(isNewBest) localStorage.setItem(key, game.score);
+  const best = Math.max(prevBest, game.score);
+
+  // グレード（クリアした10問中の正解数）
+  const ratio = game.correct/TOTAL_Q;
+  let grade='C', headline='おしい！もう一歩！';
+  if(ratio>=1){grade='S';headline='パーフェクト！伝説のトレーナー！';}
+  else if(ratio>=0.8){grade='A';headline='お見事！敵をたおした！';}
+  else if(ratio>=0.6){grade='B';headline='よくがんばった！';}
+  else {grade='C';headline='復習してリベンジしよう！';}
+
+  document.getElementById('resHeadline').textContent = headline;
+  const g=document.getElementById('grade');
+  g.textContent=grade; g.className='grade '+grade;
+  document.getElementById('resScore').textContent = game.score;
+  document.getElementById('resCorrect').textContent = game.correct+'/'+TOTAL_Q;
+  document.getElementById('resBest').textContent = best;
+  document.getElementById('newBestWrap').innerHTML = isNewBest ? '<span class="newbest">🎉 ベストスコア更新！</span>' : '';
+
+  const list=document.getElementById('reviewList');
+  list.innerHTML='';
+  game.results.forEach(r=>{
+    const d=document.createElement('div');
+    d.className='rev-item '+(r.correct?'ok':'ng');
+    const qShort = r.q.replace(/\n/g,' ');
+    d.innerHTML='<span class="mark">'+(r.correct?'○':'×')+'</span>'+
+      '<span class="rq">'+qShort+'<span class="ra">✔ '+r.answerText+'</span></span>';
+    list.appendChild(d);
+  });
+  show('result');
+}
+
+/* ---- イベント ---- */
+document.getElementById('startBtn').onclick = startGame;
+document.getElementById('goRetryBtn').onclick = startGame;
+document.getElementById('resRetryBtn').onclick = startGame;
+document.getElementById('goResultBtn').onclick = ()=>showResult();
+document.getElementById('goTitleBtn').onclick = ()=>{ buildTitle(); show('title'); };
+document.getElementById('resTitleBtn').onclick = ()=>{ buildTitle(); show('title'); };
+
+buildTitle();
+</script>
+</body>
+</html>
